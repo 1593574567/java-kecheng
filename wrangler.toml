@@ -1,0 +1,20 @@
+# Cloudflare Worker 配置：静态资源 + /prod-api 反向代理
+# 链路：浏览器 -> Worker（静态资源 + /prod-api）-> cpolar 隧道 -> 本机 Spring Boot 8080
+# API_ORIGIN 由 E:\zuoyeyeye\start-backend-tunnel.ps1 在启动隧道时自动更新并推送。
+name = "java-kecheng"
+compatibility_date = "2026-12-15"
+
+# Worker 入口脚本（处理 /prod-api 反代，其余请求交给静态资源）
+main = "worker/index.js"
+
+[assets]
+directory = "./dist"
+# SPA 回退：刷新前端路由不出现 404
+not_found_handling = "single-page-application"
+# 这些路径先交给 Worker 脚本处理
+run_worker_first = ["/prod-api/*"]
+
+[vars]
+# 后端地址：cpolar 隧道根地址（后端 context-path 是 /，不要加 /api）
+# 首次运行隧道脚本后会被自动替换为真实隧道地址
+API_ORIGIN = "https://24b60ec1.r37.cpolar.top"
