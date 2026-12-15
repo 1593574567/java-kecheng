@@ -3,6 +3,9 @@
 # API_ORIGIN 由 E:\zuoyeyeye\start-backend-tunnel.ps1 在启动隧道时自动更新并推送。
 name = "java-kecheng"
 compatibility_date = "2026-12-15"
+# 只在自定义域名上提供服务，不启用 workers.dev
+workers_dev = false
+preview_urls = false
 
 # Worker 入口脚本（处理 /prod-api 反代，其余请求交给静态资源）
 main = "worker/index.js"
