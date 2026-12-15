@@ -10,6 +10,10 @@ preview_urls = false
 # Worker 入口脚本（处理 /prod-api 反代，其余请求交给静态资源）
 main = "worker/index.js"
 
+# 部署前先构建 Vue 前台（Cloudflare 构建环境 Node 24 需要 legacy OpenSSL）
+[build]
+command = "node build/cloudflare-build.cjs"
+
 [assets]
 directory = "./dist"
 # SPA 回退：刷新前端路由不出现 404
