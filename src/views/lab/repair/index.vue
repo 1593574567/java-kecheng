@@ -55,6 +55,11 @@
       </el-table-column>
       <el-table-column label="维修人" align="center" prop="assignee" width="100" />
       <el-table-column label="维修结果" align="center" prop="repairResult" :show-overflow-tooltip="true" />
+      <el-table-column label="AI 助手" align="center" width="90">
+        <template slot-scope="scope">
+          <el-button size="mini" type="text" icon="el-icon-chat-dot-round" @click="handleAskAi(scope.row)">问AI</el-button>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="300" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button v-if="scope.row.status === '0'" size="mini" type="text" icon="el-icon-s-promotion" @click="handleAssign(scope.row)" v-hasPermi="['lab:repair:assign']">派单</el-button>
@@ -139,15 +144,18 @@
         <el-button @click="acceptOpen = false">取 消</el-button>
       </div>
     </el-dialog>
+    <lab-ai-assistant ref="aiAssistant" />
   </div>
 </template>
 
 <script>
 import { listRepair, getRepair, addRepair, updateRepair, delRepair, assignRepair, finishRepair, acceptRepair, cancelRepair } from "@/api/lab/repair"
 import { listDevice } from "@/api/lab/device"
+import LabAiAssistant from '@/components/LabAiAssistant/index.vue'
 
 export default {
   name: "LabRepair",
+  components: { LabAiAssistant },
   dicts: ['lab_repair_status', 'lab_fault_level'],
   data() {
     return {
@@ -323,6 +331,13 @@ export default {
         this.getList()
         this.$modal.msgSuccess("删除成功")
       }).catch(() => {})
+    },
+    handleAskAi(row) {
+      this.$refs.aiAssistant.open({
+        bizType: 'repair',
+        bizId: row.repairId,
+        bizLabel: row.repairNo + '，设备 ' + row.deviceCode + ' ' + row.deviceName
+      })
     },
     handleExport() {
       this.download('lab/repair/export', {

@@ -45,6 +45,11 @@
       </el-table-column>
       <el-table-column label="预警值" align="center" prop="minStock" width="80" />
       <el-table-column label="存放位置" align="center" prop="location" width="120" />
+      <el-table-column label="AI 助手" align="center" width="90">
+        <template slot-scope="scope">
+          <el-button size="mini" type="text" icon="el-icon-chat-dot-round" @click="handleAskAi(scope.row)">问AI</el-button>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="300" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button size="mini" type="text" icon="el-icon-download" @click="handleStock(scope.row, 'in')" v-hasPermi="['lab:consumable:in']">入库</el-button>
@@ -157,14 +162,17 @@
       </el-table>
       <pagination v-show="recordTotal > 0" :total="recordTotal" :page.sync="recordQuery.pageNum" :limit.sync="recordQuery.pageSize" @pagination="getRecords" />
     </el-dialog>
+    <lab-ai-assistant ref="aiAssistant" />
   </div>
 </template>
 
 <script>
 import { listConsumable, getConsumable, addConsumable, updateConsumable, delConsumable, stockIn, stockOut, listConsumableRecords } from "@/api/lab/consumable"
+import LabAiAssistant from '@/components/LabAiAssistant/index.vue'
 
 export default {
   name: "LabConsumable",
+  components: { LabAiAssistant },
   dicts: ['lab_consumable_record_type'],
   data() {
     return {
@@ -332,6 +340,13 @@ export default {
         this.getList()
         this.$modal.msgSuccess("删除成功")
       }).catch(() => {})
+    },
+    handleAskAi(row) {
+      this.$refs.aiAssistant.open({
+        bizType: 'consumable',
+        bizId: row.consumableId,
+        bizLabel: row.consumableCode + '（' + row.consumableName + '）'
+      })
     },
     handleExport() {
       this.download('lab/consumable/export', {

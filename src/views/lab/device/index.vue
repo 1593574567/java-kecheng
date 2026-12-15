@@ -56,6 +56,11 @@
         </template>
       </el-table-column>
       <el-table-column label="保管人" align="center" prop="keeper" width="90" />
+      <el-table-column label="AI 助手" align="center" width="90">
+        <template slot-scope="scope">
+          <el-button size="mini" type="text" icon="el-icon-chat-dot-round" @click="handleAskAi(scope.row)">问AI</el-button>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)" v-hasPermi="['lab:device:edit']">修改</el-button>
@@ -136,14 +141,17 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </el-dialog>
+    <lab-ai-assistant ref="aiAssistant" />
   </div>
 </template>
 
 <script>
 import { listDevice, getDevice, addDevice, updateDevice, delDevice } from "@/api/lab/device"
+import LabAiAssistant from '@/components/LabAiAssistant/index.vue'
 
 export default {
   name: "LabDevice",
+  components: { LabAiAssistant },
   dicts: ['lab_device_status', 'lab_device_type'],
   data() {
     return {
@@ -258,6 +266,13 @@ export default {
         this.getList()
         this.$modal.msgSuccess("删除成功")
       }).catch(() => {})
+    },
+    handleAskAi(row) {
+      this.$refs.aiAssistant.open({
+        bizType: 'device',
+        bizId: row.deviceId,
+        bizLabel: row.deviceCode + '（' + row.deviceName + '）'
+      })
     },
     handleExport() {
       this.download('lab/device/export', {

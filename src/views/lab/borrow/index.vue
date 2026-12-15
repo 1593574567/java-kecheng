@@ -56,6 +56,11 @@
           <dict-tag :options="dict.type.lab_borrow_status" :value="scope.row.status" />
         </template>
       </el-table-column>
+      <el-table-column label="AI 助手" align="center" width="90">
+        <template slot-scope="scope">
+          <el-button size="mini" type="text" icon="el-icon-chat-dot-round" @click="handleAskAi(scope.row)">问AI</el-button>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" width="300" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button v-if="scope.row.status === '0'" size="mini" type="text" icon="el-icon-s-check" @click="handleApprove(scope.row)" v-hasPermi="['lab:borrow:approve']">审批</el-button>
@@ -115,15 +120,18 @@
         <el-button @click="approveOpen = false">取 消</el-button>
       </div>
     </el-dialog>
+    <lab-ai-assistant ref="aiAssistant" />
   </div>
 </template>
 
 <script>
 import { listBorrow, getBorrow, addBorrow, updateBorrow, delBorrow, approveBorrow, issueBorrow, returnBorrow, cancelBorrow } from "@/api/lab/borrow"
 import { listDevice } from "@/api/lab/device"
+import LabAiAssistant from '@/components/LabAiAssistant/index.vue'
 
 export default {
   name: "LabBorrow",
+  components: { LabAiAssistant },
   dicts: ['lab_borrow_status'],
   data() {
     return {
@@ -286,6 +294,13 @@ export default {
         this.getList()
         this.$modal.msgSuccess("删除成功")
       }).catch(() => {})
+    },
+    handleAskAi(row) {
+      this.$refs.aiAssistant.open({
+        bizType: 'borrow',
+        bizId: row.borrowId,
+        bizLabel: row.applyNo + '，设备 ' + row.deviceCode + ' ' + row.deviceName
+      })
     },
     handleExport() {
       this.download('lab/borrow/export', {
