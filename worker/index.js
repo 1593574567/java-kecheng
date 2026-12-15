@@ -9,10 +9,22 @@
  * 不要像旧仓库那样再拼一个 /api。
  */
 const PREFIX = '/prod-api'
+const HEALTH_PATH = PREFIX + '/__worker_health'
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+
+    // 部署探活接口：返回当前 Worker 实际使用的后端地址，
+    // 让隧道脚本能精确判断新地址是否已经部署生效。
+    if (url.pathname === HEALTH_PATH) {
+      return new Response(JSON.stringify({ ok: true, apiOrigin: env.API_ORIGIN }), {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+        },
+      })
+    }
 
     if (url.pathname === PREFIX || url.pathname.startsWith(PREFIX + '/')) {
       const base = new URL(env.API_ORIGIN)
