@@ -339,6 +339,7 @@ import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/github.css'
 import {getAgent, createSession, listChatSession, listChatMessage, deleteSession, attachFile} from '@/api/ai/aiChat'
+import { getToken } from '@/utils/auth'
 import {nanoid} from 'nanoid'
 import ImagePreview from '@/components/Chat/ImagePreview.vue'
 import DocPreview from '@/components/Chat/DocPreview.vue'
@@ -760,7 +761,10 @@ export default {
       try {
         const response = await fetch(chatApi, {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getToken()
+          },
           body: JSON.stringify({
             prompt: content,
             agentId: this.agentInfo.id,

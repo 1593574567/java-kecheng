@@ -121,6 +121,7 @@
 import MarkdownIt from 'markdown-it'
 import { nanoid } from 'nanoid'
 import { getLabAiAgent, listBizChatSession, createAiSession, listAiChatMessage } from '@/api/lab/ai'
+import { getToken } from '@/utils/auth'
 
 const THINK_START = '<' + 'think' + '>'
 const THINK_END = '<' + '/think' + '>'
@@ -336,7 +337,10 @@ export default {
       try {
         const response = await fetch(chatApi, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getToken()
+          },
           body: JSON.stringify({
             prompt: content,
             agentId: this.agent.id,
