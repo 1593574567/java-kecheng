@@ -1,6 +1,7 @@
 # Cloudflare Worker 配置：静态资源 + /prod-api 反向代理
 # 链路：浏览器 -> Worker（静态资源 + /prod-api）-> cpolar 隧道 -> 本机 Spring Boot 8080
 # API_ORIGIN 由 E:\zuoyeyeye\start-backend-tunnel.ps1 在启动隧道时自动更新并推送。
+# 业务页面和 AI 聊天请求需要携带登录令牌（Authorization: Bearer），后端按登录账号权限过滤工具。
 name = "java-kecheng"
 compatibility_date = "2026-12-15"
 # 只在自定义域名上提供服务，不启用 workers.dev
