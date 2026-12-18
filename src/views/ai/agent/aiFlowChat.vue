@@ -369,6 +369,7 @@ import 'highlight.js/styles/github.css'
 import {getAgent, createSession, listChatSession, listChatMessage, deleteSession} from '@/api/ai/aiFlowChat'
 import {attachFile} from '@/api/ai/aiChat'
 import {nanoid} from 'nanoid'
+import {getToken} from '@/utils/auth'
 import ImagePreview from '@/components/Chat/ImagePreview.vue'
 import DocPreview from '@/components/Chat/DocPreview.vue'
 
@@ -817,7 +818,10 @@ export default {
       try {
         const response = await fetch(chatApi, {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + getToken()
+          },
           body: JSON.stringify({
             prompt: content,
             agentFlowId: this.agentInfo.id,
