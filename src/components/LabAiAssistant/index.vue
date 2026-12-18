@@ -18,6 +18,13 @@
         </div>
         <div class="lab-ai-header-actions">
           <el-button
+            v-if="flow.visitUrl"
+            size="mini"
+            icon="el-icon-connection"
+            title="打开实验室业务多智能体流程"
+            @click="openMultiAgent"
+          >多智能体</el-button>
+          <el-button
             size="mini"
             icon="el-icon-plus"
             :disabled="loading || !agent.id"
@@ -120,7 +127,7 @@
 <script>
 import MarkdownIt from 'markdown-it'
 import { nanoid } from 'nanoid'
-import { getLabAiAgent, listBizChatSession, createAiSession, listAiChatMessage } from '@/api/lab/ai'
+import { getLabAiAgent, getLabAiFlow, listBizChatSession, createAiSession, listAiChatMessage } from '@/api/lab/ai'
 import { getToken } from '@/utils/auth'
 
 const THINK_START = '<' + 'think' + '>'
@@ -159,6 +166,7 @@ export default {
     return {
       visible: false,
       agent: {},
+      flow: {},
       agentLoading: false,
       bizType: '',
       bizId: '',
@@ -227,6 +235,7 @@ export default {
       this.messages = []
       this.sessionId = ''
       this.agent = {}
+      this.flow = {}
       this.agentLoading = true
       this.loading = false
       this.loadingHistory = false
@@ -246,6 +255,11 @@ export default {
         this.agentLoading = false
         this.agent = {}
         this.$message.error((err && err.message) || '加载 AI 助手失败')
+      })
+      getLabAiFlow().then(res => {
+        this.flow = (res && res.data) || {}
+      }).catch(() => {
+        this.flow = {}
       })
     },
     ensureClientId() {
@@ -462,6 +476,11 @@ export default {
     goAgentConfig() {
       this.visible = false
       this.$router.push('/ai/agent')
+    },
+    openMultiAgent() {
+      if (this.flow && this.flow.visitUrl) {
+        window.open(this.flow.visitUrl, '_blank')
+      }
     },
     scrollToBottom() {
       this.$nextTick(() => {
