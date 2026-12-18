@@ -87,13 +87,21 @@
           <el-input v-model="form.borrowReason" type="textarea" placeholder="请写明课程、实验或项目用途" />
         </el-form-item>
         <el-form-item label="预计借出" prop="startTime">
-          <el-date-picker v-model="form.startTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择预计借出时间" style="width: 100%" />
+          <el-date-picker v-model="form.startTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择预计借出时间" style="width: 100%" @change="handleBorrowDateChange" />
         </el-form-item>
         <el-form-item label="预计归还" prop="endTime">
-          <el-date-picker v-model="form.endTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择预计归还时间" style="width: 100%" />
+          <el-date-picker v-model="form.endTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择预计归还时间" style="width: 100%" @change="handleBorrowDateChange" />
         </el-form-item>
+        <el-alert
+          v-if="isLongBorrow"
+          type="warning"
+          show-icon
+          :closable="false"
+          :title="'借用期限约 ' + borrowDays.toFixed(1) + ' 天，超过 7 天，请在备注中说明原因（由实验室管理员人工确认）'"
+          style="margin-bottom: 12px"
+        />
         <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+          <el-input v-model="form.remark" type="textarea" :placeholder="isLongBorrow ? '借用超过 7 天，请填写原因（必填）' : '请输入备注'" />
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -163,8 +171,22 @@ export default {
       form: {},
       rules: {
         deviceId: [{ required: true, message: "请选择借用设备", trigger: "change" }],
-        borrowReason: [{ required: true, message: "借用事由不能为空", trigger: "blur" }]
+        borrowReason: [{ required: true, message: "借用事由不能为空", trigger: "blur" }],
+        remark: [{ validator: this.validateBorrowRemark, trigger: "blur" }]
       }
+    }
+  },
+  computed: {
+    borrowDays() {
+      const start = this.parseBorrowDate(this.form.startTime)
+      const end = this.parseBorrowDate(this.form.endTime)
+      if (start == null || end == null) {
+        return null
+      }
+      return (end - start) / (24 * 60 * 60 * 1000)
+    },
+    isLongBorrow() {
+      return this.borrowDays != null && this.borrowDays > 7
     }
   },
   created() {
@@ -199,6 +221,32 @@ export default {
       }
       this.resetForm("form")
     },
+    parseBorrowDate(value) {
+      if (!value) {
+        return null
+      }
+      const time = value instanceof Date
+        ? value.getTime()
+        : new Date(String(value).replace(/-/g, "/")).getTime()
+      return Number.isNaN(time) ? null : time
+    },
+    validateBorrowRemark(rule, value, callback) {
+      if (this.isLongBorrow && !String(value || "").trim()) {
+        callback(new Error("借用超过 7 天，请在备注中填写原因"))
+      } else {
+        callback()
+      }
+    },
+    handleBorrowDateChange() {
+      this.$nextTick(() => {
+        if (this.$refs.form) {
+          this.$refs.form.validateField("remark")
+        }
+      })
+      if (this.isLongBorrow) {
+        this.$modal.msgWarning("借用期限超过 7 天，请在备注中说明原因")
+      }
+    },
     handleQuery() {
       this.queryParams.pageNum = 1
       this.getList()
@@ -230,6 +278,10 @@ export default {
     submitForm() {
       this.$refs["form"].validate(valid => {
         if (valid) {
+          if (this.isLongBorrow && !String(this.form.remark || "").trim()) {
+            this.$modal.msgWarning("借用超过 7 天，请在备注中填写原因")
+            return
+          }
           if (this.form.borrowId != undefined) {
             updateBorrow(this.form).then(() => {
               this.$modal.msgSuccess("修改成功")

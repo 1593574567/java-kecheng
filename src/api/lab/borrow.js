@@ -9,6 +9,15 @@ export function listBorrow(query) {
   })
 }
 
+// 查询逾期未归还的借用申请
+export function listOverdueBorrow(query) {
+  return request({
+    url: '/lab/borrow/overdue',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询借用申请详细
 export function getBorrow(borrowId) {
   return request({

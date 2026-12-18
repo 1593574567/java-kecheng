@@ -1,8 +1,16 @@
 <template>
   <div class="app-container lab-dashboard">
     <div v-loading="loading">
+      <el-alert
+        v-if="stats.overdueBorrow > 0"
+        type="warning"
+        show-icon
+        :closable="false"
+        :title="'当前有 ' + stats.overdueBorrow + ' 条借用已逾期未归还，请及时催还'"
+        style="margin-bottom: 16px"
+      />
       <el-row :gutter="16">
-        <el-col :span="6" v-for="card in cards" :key="card.title">
+        <el-col :span="4" :xs="12" :sm="8" :md="4" v-for="card in cards" :key="card.title">
           <el-card shadow="hover" class="stat-card">
             <div class="stat-title">{{ card.title }}</div>
             <div class="stat-value" :style="{ color: card.color }">{{ card.value }}</div>
@@ -82,6 +90,7 @@ export default {
         pendingBorrow: 0,
         pendingRepair: 0,
         waitingAccept: 0,
+        overdueBorrow: 0,
         lowStockCount: 0,
         lowStock: [],
         borrowMonth: [],
@@ -97,6 +106,8 @@ export default {
         { title: '设备总数', value: s.deviceTotal || 0, desc: '实验室在册设备台账', color: '#409EFF' },
         { title: '待审批借用', value: s.pendingBorrow || 0, desc: '等待实验室管理员审批', color: '#E6A23C' },
         { title: '待派单维修', value: s.pendingRepair || 0, desc: '等待管理员派单的报修', color: '#F56C6C' },
+        { title: '待验收维修', value: s.waitingAccept || 0, desc: '维修完成等待验收', color: '#9254DE' },
+        { title: '逾期借用', value: s.overdueBorrow || 0, desc: '超过预计归还时间未归还', color: '#F56C6C' },
         { title: '低库存耗材', value: s.lowStockCount || 0, desc: '库存低于预警值的耗材', color: '#67C23A' }
       ]
     },
