@@ -45,8 +45,8 @@
         <div ref="messagesRef" class="lab-ai-messages">
           <div v-if="messages.length === 0 && !loadingHistory" class="lab-ai-welcome">
             <div class="lab-ai-welcome-icon"><i class="el-icon-chat-line-round"></i></div>
-            <h3>我可以帮你处理当前{{ bizTypeName }}</h3>
-            <p>我会基于业务数据库回答，涉及写操作时会调用工具。</p>
+            <h3>{{ welcomeTitle }}</h3>
+            <p>{{ welcomeDesc }}</p>
             <div class="lab-ai-quick">
               <el-button v-for="q in quickQuestions" :key="q" size="mini" @click="quickAsk(q)">{{ q }}</el-button>
             </div>
@@ -99,7 +99,7 @@
             :rows="3"
             resize="none"
             :disabled="loading"
-            placeholder="针对当前业务对象提问，例如：这个设备现在能借吗？"
+            :placeholder="inputPlaceholder"
             @keydown.native="handleKeydown"
           />
           <div class="lab-ai-input-footer">
@@ -146,6 +146,13 @@ const QUICK_QUESTIONS = {
   consumable: ['这个耗材库存还够吗？', '需要补货吗？', '有哪些使用注意事项？']
 }
 
+const GLOBAL_QUICK_QUESTIONS = [
+  '现在有哪些设备在库？',
+  '有哪些逾期借用？',
+  '哪些耗材需要补货？',
+  '查一下乙醇的安全信息'
+]
+
 export default {
   name: 'LabAiAssistant',
   data() {
@@ -170,8 +177,26 @@ export default {
     bizTypeName() {
       return BIZ_TYPE_NAMES[this.bizType] || '业务对象'
     },
+    hasBizContext() {
+      return !!(this.bizType && this.bizId)
+    },
+    welcomeTitle() {
+      return this.hasBizContext ? ('我可以帮你处理当前' + this.bizTypeName) : '我是实验室智能助手'
+    },
+    welcomeDesc() {
+      return this.hasBizContext
+        ? '我会基于业务数据库回答，涉及写操作时会调用工具。'
+        : '我可以查询设备、借用、维修、耗材和化学品安全信息，并按权限帮你办理业务。'
+    },
+    inputPlaceholder() {
+      return this.hasBizContext
+        ? '针对当前业务对象提问，例如：这个设备现在能借吗？'
+        : '输入你的问题，例如：现在有哪些设备在库？'
+    },
     quickQuestions() {
-      return QUICK_QUESTIONS[this.bizType] || ['我能帮你做什么？']
+      return this.hasBizContext
+        ? (QUICK_QUESTIONS[this.bizType] || ['我能帮你做什么？'])
+        : GLOBAL_QUICK_QUESTIONS
     },
     canManageAi() {
       const permissions = (this.$store && this.$store.getters.permissions) || []
@@ -192,6 +217,10 @@ export default {
       this.webSearch = false
       this.visible = true
       this.init()
+    },
+    /** 全局浮动入口使用：不绑定业务对象，按当前账号权限直接对话 */
+    openGlobal() {
+      this.open({})
     },
     init() {
       this.abortStream()
