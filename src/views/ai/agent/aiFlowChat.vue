@@ -57,7 +57,7 @@
             </svg>
           </div>
           <div class="agent-details">
-            <h1>{{ agentInfo.name || 'AI 助手' }}
+            <h1>{{ agentInfo.agentFlowName || agentInfo.name || 'AI 助手' }}
               <el-tag v-if="agentInfo" type="info" size="medium" effect="plain" style="margin-left: 10px;">Agent Flow
               </el-tag>
             </h1>
@@ -85,7 +85,7 @@
               <path d="M2 12l10 5 10-5"></path>
             </svg>
           </div>
-          <h2>你好，我是 {{ agentInfo.name || 'AI 助手' }}</h2>
+          <h2>你好，我是 {{ agentInfo.agentFlowName || agentInfo.name || 'AI 助手' }}</h2>
           <p>有什么我可以帮助你的吗？</p>
           <div class="quick-prompts">
             <button v-for="prompt in quickPrompts" :key="prompt" @click="usePrompt(prompt)" class="prompt-btn">
@@ -437,10 +437,10 @@ export default {
       historyLoading: false,
       hasMoreHistory: true,
       quickPrompts: [
-        '帮我写一段Python代码',
-        '解释一下什么是机器学习',
-        '给我讲个笑话',
-        '如何提高工作效率'
+        '现在有哪些设备在库？',
+        '实验室准备领用乙醇，帮我查一下它的安全信息',
+        '帮我给 DEV-004 报修，故障是称量时读数漂移',
+        '哪些耗材需要补货？'
       ],
       // 附件相关
       attachmentList: [],
