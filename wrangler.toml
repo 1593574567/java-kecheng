@@ -26,4 +26,4 @@ run_worker_first = ["/prod-api/*"]
 [vars]
 # 后端地址：cpolar 隧道根地址（后端 context-path 是 /，不要加 /api）
 # 首次运行隧道脚本后会被自动替换为真实隧道地址
-API_ORIGIN = "https://617cf209.r15.vip.cpolar.cn"
+API_ORIGIN = "https://593c0969.r37.cpolar.top"
