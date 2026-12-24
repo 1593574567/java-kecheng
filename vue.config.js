@@ -8,7 +8,7 @@ function resolve (dir) {
 const CompressionPlugin = require('compression-webpack-plugin')
 const { type } = require('os')
 
-const name = process.env.VUE_APP_TITLE || '若依AI智能体系统' // 网页标题
+const name = process.env.VUE_APP_TITLE || '实验室设备借用与维修管理系统' // 网页标题
 
 const baseUrl = 'http://localhost:8080' // 后端接口
 

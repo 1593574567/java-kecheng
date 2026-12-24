@@ -34,7 +34,7 @@
     </el-form>
     <!--  底部  -->
     <div class="el-login-footer">
-      <span>Copyright © 2025-2026 ruoyi-langchain4j All Rights Reserved.</span>
+      <span>Copyright © 2025-2026 实验室设备借用与维修管理系统 All Rights Reserved.</span>
     </div>
   </div>
 </template>

@@ -52,5 +52,5 @@ module.exports = {
   /**
    * 底部版权文本内容
    */
-  footerContent: 'Copyright © 2025 RuoYi Langchain4j. All Rights Reserved.'
+  footerContent: 'Copyright © 2025-2026 实验室设备借用与维修管理系统. All Rights Reserved.'
 }
