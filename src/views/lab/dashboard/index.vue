@@ -20,19 +20,19 @@
       </el-row>
 
       <el-row :gutter="16" style="margin-top: 16px">
-        <el-col :span="8">
+        <el-col :span="8" :xs="24" :sm="24" :md="8" class="dashboard-col">
           <el-card shadow="never">
             <div slot="header">设备状态分布</div>
             <div ref="deviceChart" style="height: 300px"></div>
           </el-card>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="8" :xs="24" :sm="24" :md="8" class="dashboard-col">
           <el-card shadow="never">
             <div slot="header">借用申请状态分布</div>
             <div ref="borrowChart" style="height: 300px"></div>
           </el-card>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="8" :xs="24" :sm="24" :md="8" class="dashboard-col">
           <el-card shadow="never">
             <div slot="header">维修工单状态分布</div>
             <div ref="repairChart" style="height: 300px"></div>
@@ -41,13 +41,13 @@
       </el-row>
 
       <el-row :gutter="16" style="margin-top: 16px">
-        <el-col :span="12">
+        <el-col :span="12" :xs="24" :sm="24" :md="12" class="dashboard-col">
           <el-card shadow="never">
             <div slot="header">借用/维修工单月度趋势</div>
             <div ref="trendChart" style="height: 320px"></div>
           </el-card>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="12" :xs="24" :sm="24" :md="12" class="dashboard-col">
           <el-card shadow="never">
             <div slot="header">
               <span>低库存耗材预警</span>
@@ -251,5 +251,11 @@ export default {
 .stat-desc {
   font-size: 12px;
   color: #909399;
+}
+
+@media (max-width: 992px) {
+  .dashboard-col {
+    margin-bottom: 16px;
+  }
 }
 </style>

@@ -808,4 +808,32 @@ export default {
   font-size: 12px;
   color: #909399;
 }
+
+@media (max-width: 768px) {
+  .lab-ai-drawer {
+    width: 100% !important;
+  }
+  .lab-ai-header {
+    padding: 10px 12px;
+  }
+  .lab-ai-title {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .lab-ai-biz-tag {
+    display: none;
+  }
+  .lab-ai-messages {
+    padding: 12px;
+  }
+  .lab-ai-message-body {
+    max-width: 86%;
+  }
+  .lab-ai-input-area {
+    padding: 10px 12px;
+  }
+  .lab-ai-input-tip {
+    display: none;
+  }
+}
 </style>

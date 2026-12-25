@@ -439,7 +439,7 @@ export default {
   components: {ImagePreview, DocPreview},
   data() {
     return {
-      sidebarCollapsed: false,
+      sidebarCollapsed: typeof window !== 'undefined' && window.innerWidth <= 768,
       sessionList: [],
       sessionId: null,
       clientId: null,
@@ -1204,6 +1204,7 @@ export default {
 .chat-page {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   background: #0f0f0f;
   color: #e5e5e5;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;

@@ -207,12 +207,36 @@ export default {
 @media (max-width: 900px) {
   .login {
     justify-content: center;
-    padding: 0 16px;
+    padding: 0 16px 64px;
+    background-image:
+      radial-gradient(circle at 18% 18%, rgba(47, 124, 246, 0.35), transparent 42%),
+      radial-gradient(circle at 88% 88%, rgba(15, 157, 138, 0.3), transparent 40%),
+      linear-gradient(160deg, #071a33 0%, #0b2f54 55%, #0f5a6e 100%);
   }
   .login-form {
     width: 100%;
     max-width: 400px;
     padding: 25px 25px 5px 25px;
+  }
+  .el-login-footer {
+    height: auto;
+    line-height: 1.6;
+    padding: 0 10px 10px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .login {
+    padding: 0 12px 60px;
+  }
+  .login-form {
+    padding: 22px 18px 8px 18px;
+  }
+  .title {
+    margin-bottom: 22px;
+    font-size: 19px;
   }
 }
 </style>

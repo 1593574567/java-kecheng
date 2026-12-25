@@ -715,10 +715,26 @@ export default {
 
     .hero {
       padding: 20px;
+      gap: 16px;
     }
 
     .hero-title {
       font-size: 22px;
+    }
+
+    .hero-actions {
+      width: 100%;
+
+      .el-button {
+        flex: 1 1 120px;
+        margin-left: 0 !important;
+      }
+    }
+
+    .hero-right {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .todo-item {
