@@ -2,6 +2,19 @@
   <div class="chat-page">
     <!-- 侧边栏 -->
     <aside class="sidebar" :class="{ 'sidebar-collapsed': sidebarCollapsed }">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">实验室 AI 助手</div>
+          <div class="brand-sub">多智能体协同工作台</div>
+        </div>
+      </div>
       <div class="sidebar-header">
         <button class="new-chat-btn" @click="newSession">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -19,6 +32,7 @@
       </div>
 
       <div class="session-list">
+        <div class="session-list-title">历史会话</div>
         <div
           v-for="item in sessionList"
           :key="item.sessionId"
@@ -58,10 +72,10 @@
           </div>
           <div class="agent-details">
             <h1>{{ agentInfo.agentFlowName || agentInfo.name || 'AI 助手' }}
-              <el-tag v-if="agentInfo" type="info" size="medium" effect="plain" style="margin-left: 10px;">Agent Flow
+              <el-tag v-if="agentInfo" type="info" size="medium" effect="plain" style="margin-left: 10px;">多智能体流程
               </el-tag>
             </h1>
-            <p v-if="agentInfo.description">{{ agentInfo.description }}</p>
+            <p>{{ agentInfo.description || '智能分派实验室业务顾问，协同完成查询、办理与安全问答' }}</p>
           </div>
         </div>
         <div class="header-actions">
@@ -86,7 +100,15 @@
             </svg>
           </div>
           <h2>你好，我是 {{ agentInfo.agentFlowName || agentInfo.name || 'AI 助手' }}</h2>
-          <p>有什么我可以帮助你的吗？</p>
+          <p>我可以协调多位业务顾问，帮你查询设备、办理借用与维修、查看耗材库存、登记巡检或查询化学品安全信息。</p>
+          <div class="welcome-tags">
+            <span class="welcome-tag">设备台账</span>
+            <span class="welcome-tag">借用审批</span>
+            <span class="welcome-tag">维修工单</span>
+            <span class="welcome-tag">耗材库存</span>
+            <span class="welcome-tag">设备巡检</span>
+            <span class="welcome-tag">化学品安全</span>
+          </div>
           <div class="quick-prompts">
             <button v-for="prompt in quickPrompts" :key="prompt" @click="usePrompt(prompt)" class="prompt-btn">
               {{ prompt }}
@@ -326,7 +348,7 @@
             <textarea
               v-model="userInput"
               ref="inputArea"
-              placeholder="输入消息..."
+              placeholder="输入实验室相关问题，例如：现在有哪些设备在库？"
               @keydown="handleKeyDown"
               rows="1"
             ></textarea>
@@ -2297,5 +2319,758 @@ export default {
 .agent-think-block {
   border-left-width: 3px;
   border-left-style: solid;
+}
+
+/* ============================================================
+   2026 界面美化：与实验室管理系统统一的浅色工作台主题
+   ============================================================ */
+.chat-page {
+  background:
+    radial-gradient(circle at 84% 6%, rgba(47, 124, 246, 0.09), transparent 34%),
+    radial-gradient(circle at 8% 94%, rgba(15, 157, 138, 0.08), transparent 32%),
+    #f3f6fb;
+  color: #1f2d3d;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- 侧边栏 ---------- */
+.sidebar {
+  width: 264px;
+  background: rgba(255, 255, 255, 0.94);
+  border-right: 1px solid #e6edf7;
+  box-shadow: 6px 0 24px rgba(31, 45, 61, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 16px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #2f7cf6 0%, #14b8a6 100%);
+  box-shadow: 0 8px 16px rgba(47, 124, 246, 0.24);
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2d3d;
+  letter-spacing: 0.4px;
+  line-height: 1.4;
+}
+
+.brand-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #8a97aa;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-header {
+  padding: 4px 16px 14px;
+  gap: 8px;
+  border-bottom: 1px solid #eef3fa;
+}
+
+.new-chat-btn {
+  padding: 11px 12px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2f7cf6 0%, #1c6fe8 100%);
+  box-shadow: 0 6px 14px rgba(47, 124, 246, 0.25);
+}
+
+.new-chat-btn:hover {
+  background: linear-gradient(135deg, #3d88fb 0%, #2376ef 100%);
+  box-shadow: 0 8px 18px rgba(47, 124, 246, 0.34);
+  transform: translateY(-1px);
+}
+
+.collapse-btn {
+  padding: 10px;
+  border: 1px solid #e2ebf6;
+  border-radius: 10px;
+  color: #7c8ba1;
+  background: #f5f8fd;
+}
+
+.collapse-btn:hover {
+  color: #2f7cf6;
+  background: #eef5ff;
+  border-color: #cfe0fb;
+}
+
+.session-list {
+  padding: 8px 12px 16px;
+}
+
+.session-list::-webkit-scrollbar-thumb {
+  background: #d8e2ef;
+}
+
+.session-list-title {
+  padding: 8px 8px 10px;
+  font-size: 11px;
+  color: #9aa7b8;
+  letter-spacing: 1px;
+}
+
+.session-item {
+  padding: 11px 12px;
+  gap: 8px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  color: #5b6b80;
+  font-size: 13px;
+}
+
+.session-item svg {
+  color: #9aa7b8;
+  flex-shrink: 0;
+}
+
+.session-item:hover {
+  background: #f1f6ff;
+  color: #1f2d3d;
+}
+
+.session-item:hover svg {
+  color: #2f7cf6;
+}
+
+.session-item.active {
+  color: #1c5fd8;
+  font-weight: 600;
+  background: linear-gradient(90deg, #e7f1ff 0%, #f2f8ff 100%);
+  box-shadow: inset 3px 0 0 #2f7cf6;
+}
+
+.session-item.active svg {
+  color: #2f7cf6;
+}
+
+.session-title {
+  font-size: 13px;
+}
+
+.delete-session-btn {
+  border-radius: 6px;
+  color: #9aa7b8;
+}
+
+.delete-session-btn:hover {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+/* ---------- 顶部栏 ---------- */
+.chat-header {
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid #e7eef7;
+  box-shadow: 0 2px 12px rgba(31, 45, 61, 0.03);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+}
+
+.agent-info {
+  min-width: 0;
+}
+
+.agent-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2f7cf6 0%, #14b8a6 100%);
+  box-shadow: 0 6px 14px rgba(47, 124, 246, 0.25);
+  flex-shrink: 0;
+}
+
+.agent-details {
+  min-width: 0;
+}
+
+.agent-details h1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 17px;
+  color: #1f2d3d;
+  letter-spacing: 0.2px;
+}
+
+.agent-details .el-tag {
+  margin-left: 0 !important;
+  height: 22px;
+  line-height: 20px;
+  padding: 0 10px;
+  border-radius: 20px;
+  border-color: #d7e6fb;
+  background: #f2f7ff;
+  color: #2f7cf6;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.agent-details p {
+  margin-top: 4px;
+  max-width: 760px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #8795a9;
+}
+
+.icon-btn,
+.expand-sidebar-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #e2ebf6;
+  border-radius: 10px;
+  color: #7c8ba1;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(31, 45, 61, 0.04);
+}
+
+.icon-btn:hover,
+.expand-sidebar-btn:hover {
+  color: #2f7cf6;
+  background: #f2f7ff;
+  border-color: #cfe0fb;
+}
+
+/* ---------- 消息区域 ---------- */
+.messages-container {
+  background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: #d8e2ef;
+  border-radius: 4px;
+}
+
+.welcome-screen {
+  padding: 44px 24px;
+}
+
+.welcome-icon {
+  width: 86px;
+  height: 86px;
+  border-radius: 26px;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #2f7cf6 0%, #14b8a6 100%);
+  box-shadow: 0 14px 30px rgba(47, 124, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.welcome-screen h2 {
+  margin-bottom: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1f2d3d;
+  letter-spacing: 0.4px;
+}
+
+.welcome-screen p {
+  max-width: 640px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #7b8aa0;
+}
+
+.welcome-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.welcome-tag {
+  padding: 5px 12px;
+  border: 1px solid #dbe9ff;
+  border-radius: 999px;
+  background: #eef5ff;
+  color: #2f7cf6;
+  font-size: 12px;
+}
+
+.quick-prompts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.prompt-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 16px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e4ecf7;
+  border-radius: 12px;
+  color: #3a4a5f;
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(31, 45, 61, 0.04);
+}
+
+.prompt-btn::before {
+  content: '✦';
+  color: #2f7cf6;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.prompt-btn:hover {
+  background: #f8fbff;
+  border-color: #b9d3fb;
+  color: #1c5fd8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(47, 124, 246, 0.12);
+}
+
+.message-list {
+  max-width: 980px;
+  padding: 28px 32px 16px;
+}
+
+.history-loading {
+  color: #8b98aa;
+}
+
+.message {
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.message-avatar {
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 4px 10px rgba(31, 45, 61, 0.12);
+}
+
+.user-message .message-avatar {
+  background: linear-gradient(135deg, #2f7cf6 0%, #5d9cff 100%);
+  box-shadow: 0 4px 10px rgba(47, 124, 246, 0.24);
+}
+
+.message-content {
+  max-width: 82%;
+}
+
+.user-message .message-bubble {
+  max-width: 76%;
+  padding: 11px 15px;
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(135deg, #2f7cf6 0%, #5d9cff 100%);
+  color: #fff;
+  font-size: 14.5px;
+  box-shadow: 0 6px 16px rgba(47, 124, 246, 0.22);
+}
+
+.ai-message .message-bubble {
+  padding: 12px 16px;
+  border: 1px solid #e4ecf7;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  color: #2f3b4d;
+  font-size: 14.5px;
+  box-shadow: 0 3px 12px rgba(31, 45, 61, 0.06);
+}
+
+.user-message .message-meta {
+  justify-content: flex-end;
+}
+
+.message-time {
+  color: #9aa7b8;
+}
+
+.message-actions button {
+  color: #a4b0c2;
+}
+
+.message-actions button:hover {
+  background: #eef5ff;
+  color: #2f7cf6;
+}
+
+.agent-avatar-bubble {
+  box-shadow: 0 4px 10px rgba(31, 45, 61, 0.16);
+}
+
+.agent-name-tag {
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(31, 45, 61, 0.12);
+}
+
+/* ---------- 思考过程 / 参考资料 / 工具调用 ---------- */
+.think-block {
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  background: #f7f9fd;
+  color: #718096;
+  box-shadow: inset 0 0 0 1px #edf2fa;
+}
+
+.think-toggle-btn,
+.retrieved-header,
+.tool-called-header {
+  padding: 6px 12px;
+  border: 1px solid #e2ebf6;
+  border-radius: 999px;
+  background: #fff;
+  color: #7b8aa0;
+  box-shadow: 0 1px 4px rgba(31, 45, 61, 0.03);
+}
+
+.think-toggle-btn:hover,
+.retrieved-header:hover,
+.tool-called-header:hover {
+  background: #f2f7ff;
+  border-color: #cfe0fb;
+  color: #2f7cf6;
+}
+
+.retrieved-item {
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  background: #f5fbf9;
+  box-shadow: inset 0 0 0 1px #e2f3ee;
+}
+
+.retrieved-filename {
+  color: #0f9d8a;
+}
+
+.retrieved-content {
+  color: #6b7a8f;
+}
+
+.tool-call-loading {
+  padding: 8px 14px;
+  border-radius: 0 10px 10px 0;
+  background: #fff8ed;
+  color: #b7791f;
+  box-shadow: inset 0 0 0 1px #fbe8c8;
+}
+
+.tool-dots span {
+  background: #f59e0b;
+}
+
+.tool-called-result {
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  background: #f8f7ff;
+  box-shadow: inset 0 0 0 1px #ebe8fb;
+}
+
+.tool-called-result pre {
+  color: #6b7280;
+}
+
+.tool-status {
+  color: #0f9d8a;
+}
+
+.typing-indicator span {
+  background: #2f7cf6;
+}
+
+/* ---------- 附件 ---------- */
+.attachment-preview {
+  padding: 10px;
+  border: 1px solid #e2ebf6;
+  border-radius: 12px;
+  background: #f7faff;
+}
+
+.attachment-preview-item {
+  border: 1px solid #e0e9f5;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(31, 45, 61, 0.05);
+}
+
+.attachment-doc-preview {
+  color: #7c8ba1;
+}
+
+.attachment-loading-mask {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.attachment-doc-item {
+  border-radius: 10px;
+  background: #eef5ff;
+  color: #2f7cf6;
+}
+
+.user-message .attachment-doc-item {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.ai-message .attachment-doc-item {
+  border: 1px solid #e2ebf6;
+  background: #f5f9ff;
+  color: #60708a;
+}
+
+/* ---------- 输入区域 ---------- */
+.chat-footer {
+  padding: 14px 24px 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border-top: 1px solid #e7eef7;
+  backdrop-filter: blur(10px);
+}
+
+.input-wrapper {
+  max-width: 980px;
+}
+
+.input-container {
+  gap: 8px;
+  max-width: 980px;
+  padding: 8px 10px;
+  border: 1px solid #dfe8f4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(31, 45, 61, 0.06);
+}
+
+.input-container:focus-within {
+  border-color: #8bb8ff;
+  box-shadow: 0 8px 28px rgba(47, 124, 246, 0.12);
+}
+
+.upload-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #7c8ba1;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: #eef5ff;
+  color: #2f7cf6;
+}
+
+.web-search-switch {
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: #7c8ba1;
+}
+
+.web-search-switch:hover {
+  background: #f2f7ff;
+}
+
+.web-search-switch.active {
+  color: #2f7cf6;
+  background: #f0f6ff;
+}
+
+.web-search-switch .switch-label {
+  font-size: 12px;
+  color: #7c8ba1;
+}
+
+.web-search-switch.active .switch-label {
+  color: #2f7cf6;
+}
+
+.web-search-switch .switch-toggle {
+  width: 30px;
+  height: 17px;
+  background: #dbe3ef;
+}
+
+.web-search-switch.active .switch-toggle {
+  background: #2f7cf6;
+}
+
+.web-search-switch .switch-circle {
+  width: 13px;
+  height: 13px;
+}
+
+.web-search-switch.active .switch-circle {
+  transform: translateX(13px);
+}
+
+.input-container textarea {
+  padding: 8px 6px;
+  color: #2f3b4d;
+  font-size: 14.5px;
+}
+
+.input-container textarea::placeholder {
+  color: #a7b3c4;
+}
+
+.send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2f7cf6 0%, #1c6fe8 100%);
+  box-shadow: 0 6px 14px rgba(47, 124, 246, 0.28);
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(47, 124, 246, 0.38);
+}
+
+.input-hint {
+  margin-top: 10px;
+  color: #a7b3c4;
+}
+
+/* ---------- Markdown 内容 ---------- */
+.message-bubble .code-block {
+  padding: 12px 14px;
+  border: 1px solid #e4ecf7;
+  border-radius: 10px;
+  background: #f3f6fb;
+}
+
+.message-bubble pre {
+  margin: 8px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid #e4ecf7;
+  border-radius: 10px;
+  background: #f5f8fd;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.message-bubble pre code {
+  padding: 0;
+  background: transparent;
+  color: #334155;
+}
+
+.message-bubble code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f2f6fc;
+  color: #c2410c;
+  font-size: 0.92em;
+}
+
+.message-bubble blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #bdd4f5;
+  border-radius: 0 8px 8px 0;
+  background: #f8fbff;
+  color: #7b8aa0;
+}
+
+.message-bubble table {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  overflow-x: auto;
+  font-size: 13px;
+}
+
+.message-bubble th,
+.message-bubble td {
+  padding: 8px 10px;
+  border: 1px solid #e3ebf6;
+}
+
+.message-bubble th {
+  background: #f3f8ff;
+  color: #334155;
+  font-weight: 600;
+}
+
+.message-bubble img {
+  border-radius: 10px;
+}
+
+/* ---------- 移动端适配 ---------- */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 264px;
+  }
+
+  .sidebar-collapsed {
+    width: 0 !important;
+  }
+
+  .chat-header {
+    padding: 12px 14px;
+  }
+
+  .message-list {
+    padding: 18px 14px 12px;
+  }
+
+  .message-content {
+    max-width: 88%;
+  }
+
+  .welcome-screen {
+    padding: 28px 16px;
+  }
+
+  .welcome-screen h2 {
+    font-size: 22px;
+  }
+
+  .quick-prompts {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .chat-footer {
+    padding: 10px 12px 14px;
+  }
+
+  .input-container {
+    padding: 6px 8px;
+  }
+
+  .web-search-switch .switch-label {
+    display: none;
+  }
 }
 </style>
