@@ -205,6 +205,7 @@ export default {
         waitingAccept: 0,
         overdueBorrow: 0,
         lowStockCount: 0,
+        pendingInspection: 0,
         lowStock: []
       },
       aiFlow: {},
@@ -213,7 +214,8 @@ export default {
         { title: '设备台账', desc: '设备信息维护、状态查询与台账导出', icon: 'el-icon-cpu', color: '#409EFF', bg: '#ecf5ff', path: '/lab/device', perm: 'lab:device:list' },
         { title: '借用管理', desc: '借用申请、审批、借出、归还与逾期管理', icon: 'el-icon-s-order', color: '#E6A23C', bg: '#fdf6ec', path: '/lab/borrow', perm: 'lab:borrow:list' },
         { title: '维修工单', desc: '设备报修、派单、维修完成与验收', icon: 'el-icon-s-tools', color: '#F56C6C', bg: '#fef0f0', path: '/lab/repair', perm: 'lab:repair:list' },
-        { title: '耗材库存', desc: '耗材台账、入库出库与低库存预警', icon: 'el-icon-shopping-cart-full', color: '#67C23A', bg: '#f0f9eb', path: '/lab/consumable', perm: 'lab:consumable:list' }
+        { title: '耗材库存', desc: '耗材台账、入库出库与低库存预警', icon: 'el-icon-shopping-cart-full', color: '#67C23A', bg: '#f0f9eb', path: '/lab/consumable', perm: 'lab:consumable:list' },
+        { title: '设备巡检', desc: '设备巡检记录、异常登记与处理跟踪', icon: 'el-icon-s-check', color: '#409EFF', bg: '#ecf5ff', path: '/lab/inspection', perm: 'lab:inspection:list' }
       ]
     }
   },
@@ -265,7 +267,8 @@ export default {
         { key: 'repair', label: '待派单维修', count: s.pendingRepair || 0, color: '#F56C6C', path: '/lab/repair' },
         { key: 'accept', label: '待验收维修', count: s.waitingAccept || 0, color: '#9254DE', path: '/lab/repair' },
         { key: 'overdue', label: '逾期未归还借用', count: s.overdueBorrow || 0, color: '#F56C6C', path: '/lab/borrow' },
-        { key: 'stock', label: '低库存耗材', count: s.lowStockCount || 0, color: '#67C23A', path: '/lab/consumable' }
+        { key: 'stock', label: '低库存耗材', count: s.lowStockCount || 0, color: '#67C23A', path: '/lab/consumable' },
+        { key: 'inspection', label: '待处理巡检异常', count: s.pendingInspection || 0, color: '#E6A23C', path: '/lab/inspection' }
       ]
     },
     todoTotal() {
